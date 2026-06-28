@@ -1,0 +1,32 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: minio-file-service
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      properties:
+        # This tells Kafka to send JSON without extra type info
+        spring.json.add.type.headers: false
+
+
+minio:
+  url: http://localhost:9000
+  access-key: minioadmin
+  secret-key: minioadmin
+  bucket-name: minio-bucket
+
+
+kafka:
+  topic:
+    file-upload: minio-upload-events
+
+# Logging
+logging:
+  level:
+    com.minio: DEBUG
+    org.springframework.kafka: INFO
